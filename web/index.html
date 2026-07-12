@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOWED KEYS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--fg:#f2f2f2;--bg:#0a0a0a;--dim:#7a7a7a;--line:#2a2a2a}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--fg);
+    font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+    -webkit-font-smoothing:antialiased;letter-spacing:.04em;
+    display:flex;flex-direction:column;overflow:hidden}
+  .bar{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+  .cell{padding:14px 18px;border-right:1px solid var(--line)}
+  .cell .k{color:var(--dim);font-size:11px;text-transform:uppercase}
+  .cell .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+  .bowcell{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;border-right:none}
+  .meter{height:14px;background:#141414;border:1px solid var(--line)}
+  .meter>i{display:block;height:100%;width:0;background:var(--fg)}
+  #status{margin-left:auto;align-self:center;padding-right:18px;color:var(--dim);font-size:11px;text-transform:uppercase}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+  #hint{position:absolute;color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.3em;pointer-events:none}
+  #piano{position:relative;height:200px;display:flex}
+  .wk{width:58px;height:200px;background:#e8e8e8;border:1px solid #000;border-right:none;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:12px;
+    color:#000;position:relative;z-index:1}
+  .wk:last-child{border-right:1px solid #000}
+  .bk{width:36px;height:120px;background:#0a0a0a;border:1px solid #000;
+    position:absolute;top:0;z-index:2;color:#e8e8e8;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10px}
+  .wk.on{background:#000;color:#e8e8e8}
+  .bk.on{background:#e8e8e8;color:#000}
+  .key .letter{font-size:15px;font-weight:700;text-transform:uppercase}
+  .key .note{font-size:10px;opacity:.55}
+  footer{border-top:1px solid var(--line);display:flex}
+  footer .cell{color:var(--dim);font-size:11px;text-transform:uppercase}
+  footer b{color:var(--fg)}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="cell"><div class="k">Lid Angle</div><div class="v"><span id="deg">—</span>°</div></div>
+    <div class="cell bowcell">
+      <div class="k">Bow — move the lid</div>
+      <div class="meter"><i id="bow"></i></div>
+    </div>
+    <div id="status">connecting</div>
+  </div>
+
+  <main>
+    <div id="hint">Press any key</div>
+    <div id="piano"></div>
+  </main>
+
+  <footer>
+    <div class="cell">Octave <b id="oct">4</b> · shift <b>Z</b>/<b>X</b></div>
+    <div class="cell">Sustain <b>Space</b></div>
+    <div class="cell">Keys <b>A S D F G H J K L ;</b> + <b>W E T Y U O P</b></div>
+  </footer>
+<script src="app.js"></script>
+</body>
+</html>
